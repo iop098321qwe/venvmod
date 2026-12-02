@@ -79,8 +79,18 @@ or release automation.
 
 ## CI and Release
 
-- Use Conventional Commits for every commit. Prefer a scope when it
-  adds clarity.
+- Release notes show Features, Bug Fixes, Performance Improvements, and
+  Documentation. Docs entries do not drive version bumps. Do not mislabel
+  commits to make them appear in the changelog.
+- Use Conventional Commits for every authored commit, including `docs:`.
+  Choose the type by impact. Use a scope when it clarifies the subject.
+- Write each subject as a standalone changelog and release-note entry.
+  Name the concrete outcome. For docs, say what readers can now do or
+  understand. Prefer `docs: explain how to verify an installation` over
+  `docs: update guide`. Keep motivation and details in the body.
+- Review the subject on its own before committing. Release notes may omit
+  the body and PR description. Use `!` for breaking changes and a
+  `BREAKING CHANGE:` footer for migration details.
 - Never create, edit, or update `CHANGELOG.md` manually.
 - `CHANGELOG.md` is generated and maintained by release tooling only.
 - If release automation adds or changes generated files, let the
@@ -88,6 +98,10 @@ or release automation.
 
 ## Conventions
 
+- Amend small related corrections into the relevant current-branch commit
+  when safe instead of adding fixup or cleanup commits.
+- Agents must never read, create, edit, delete, move, stage, commit, or
+  otherwise touch `todo.txt`. Only the user may modify it manually.
 - Use small, correct changes that fit the existing project structure.
 - Verify behavior from the actual codebase before documenting or
   changing it.
